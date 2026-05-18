@@ -60,8 +60,8 @@ quit
 
 ## Test
 
-The test project is a small no-package runner so it works without NuGet access:
+The test project uses xUnit:
 
 ```powershell
-dotnet run --project MotionControlDemo.Tests/MotionControlDemo.Tests.csproj
+dotnet test MotionControlDemo.Tests/MotionControlDemo.Tests.csproj
 ```
