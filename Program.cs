@@ -1,33 +1,21 @@
-﻿using System.Text.Json;
+using SerialPortASCIIDeviceController.Configuration;
+using SerialPortASCIIDeviceController.ConsoleApp;
+using SerialPortASCIIDeviceController.Motion;
 
-var options = new JsonSerializerOptions
-{
-    PropertyNameCaseInsensitive = true
-};
+var configPath = args.Length > 0 ? args[0] : "devices.json";
 
 try
 {
-    string json = File.ReadAllText("devices.json");
-    var deviceMap = JsonSerializer.Deserialize<DeviceMap>(json, options);
-    if (deviceMap == null)
-    {
-        Console.WriteLine($"JSON deserialized into null");
-        return;
-    }
+    var configuration = DeviceConfigurationLoader.Load(configPath);
+    await using var registry = DeviceRegistry.FromConfiguration(configuration);
+    await registry.OpenAllAsync();
 
-    foreach (var (deviceName, device) in deviceMap)
-    {
-        device.CreateConnection();
-        device.Connect();
-    }
-
-    var commandProcessor = new CommandProcessor(deviceMap);
-
-    var consoleUI = new ConsoleUI(commandProcessor);
-    consoleUI.Start();
+    var processor = new CommandProcessor(registry);
+    var console = new ConsoleUI(processor, registry);
+    await console.StartAsync();
 }
 catch (Exception ex)
 {
-    Console.WriteLine($"Error: {ex.Message}");
-    return;
+    Console.Error.WriteLine($"Startup failed: {ex.Message}");
+    Environment.ExitCode = 1;
 }

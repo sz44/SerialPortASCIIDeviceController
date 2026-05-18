@@ -1,24 +1,21 @@
 {
-	"Device001": {
-		"id": "001",
-		"connectionType": "serialport",
-		"connectionConfig": {
-			"port": 3,
-			"baud": 9600,
-			"Parity": 0,
-			"DataBits": 8,
-			"StopBits": 1
-		}
-	},
-	"Device002": {
-		"id": "002",
-		"connectionType": "serialport",
-		"connectionConfig": {
-			"port": 4,
-			"baud": 9600,
-			"Parity": 0,
-			"DataBits": 8,
-			"StopBits": 1
-		}
-	}
+  "Device001": {
+    "id": "001",
+    "displayName": "Interview demo single-axis stage",
+    "transportType": "mock",
+    "stage": {
+      "minPosition": -50.0,
+      "maxPosition": 150.0,
+      "homePosition": 0.0,
+      "defaultVelocity": 25.0,
+      "simulatedResponseDelayMs": 250
+    },
+    "mockTransport": {
+      "portName": "COM3",
+      "baudRate": 9600,
+      "parity": "None",
+      "dataBits": 8,
+      "stopBits": "One"
+    }
+  }
 }

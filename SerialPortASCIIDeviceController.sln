@@ -1,0 +1,25 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SerialPortASCIIDeviceController", "SerialPortASCIIDeviceController.csproj", "{FD8516E1-13BA-4F5D-BFCF-C87AFD17D725}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MotionControlDemo.Tests", "MotionControlDemo.Tests\MotionControlDemo.Tests.csproj", "{B3398F98-3E04-4257-A011-0259CBFDD70D}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{FD8516E1-13BA-4F5D-BFCF-C87AFD17D725}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FD8516E1-13BA-4F5D-BFCF-C87AFD17D725}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FD8516E1-13BA-4F5D-BFCF-C87AFD17D725}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FD8516E1-13BA-4F5D-BFCF-C87AFD17D725}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B3398F98-3E04-4257-A011-0259CBFDD70D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B3398F98-3E04-4257-A011-0259CBFDD70D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal
